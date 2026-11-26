@@ -63,7 +63,7 @@ class WikidataHelper
     def get_label(item)
       return nil unless item.is_a?(WikidataItem)
 
-      item.label(I18n.locale)
+      item.label(I18n.locale.to_s)
     end
 
     def get_media(item, property_id)
