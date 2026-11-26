@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 
 # specifying ruby version for Heroku
-ruby '3.4.11'
+ruby '4.0.10'
 
 gem 'activesupport', '~> 8.1.4'
 gem 'i18n', '1.15.2'

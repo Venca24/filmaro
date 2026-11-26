@@ -1,5 +1,5 @@
 # --- Phase 1: Build (builder) ---
-FROM docker.io/library/ruby:3.4.11-slim AS base
+FROM docker.io/library/ruby:4.0.10-slim AS base
 
 # Install system dependencies for building gems and running the app
 # libcurl4-openssl-dev is required for the 'typhoeus' gem (via 'ethon')
@@ -13,13 +13,13 @@ WORKDIR /app
 COPY Gemfile Gemfile.lock ./
 
 # Upgrade Bundler and install the Ruby dependencies
-RUN gem update --system && gem install bundler -v 2.7.2 && bundle install
+RUN gem update --system && gem install bundler -v 4.0.3 && bundle install
 
 COPY . .
 
 
 # --- Phase 2: Runtime ---
-FROM docker.io/library/ruby:3.4.11-slim
+FROM docker.io/library/ruby:4.0.10-slim
 
 LABEL org.opencontainers.image.title="Filmaro" \
       org.opencontainers.image.description="Free/libre film database presenting information from Wikidata" \
